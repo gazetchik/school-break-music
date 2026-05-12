@@ -1,0 +1,6 @@
+data/uploads/
+node_modules/
+tools/
+.env
+*.log
+.vscode/

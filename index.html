@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школьная музыка на переменах</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --panel: #ffffff;
+      --panel-strong: #f9fbfd;
+      --text: #172033;
+      --muted: #667085;
+      --line: #dde3ec;
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --accent: #1f5f99;
+      --accent-soft: #eaf2ff;
+      --danger: #a72222;
+      --ok: #0f7559;
+      --warn: #9a5a00;
+      --lesson: #edf4ff;
+      --break: #eefaf5;
+      --shadow: 0 12px 28px rgba(16, 24, 40, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .shell {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      color: var(--text);
+      text-shadow: none;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      text-shadow: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.65fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel-strong);
+    }
+
+    .panel-body { padding: 18px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: var(--brand);
+      color: white;
+      cursor: pointer;
+      min-height: 42px;
+      font-weight: 650;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .button:hover { background: var(--brand-dark); }
+
+    .button.secondary {
+      background: #f3f6fb;
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .button.secondary:hover { background: #e8eef7; }
+
+    .button.danger {
+      background: #b42318;
+      box-shadow: 0 8px 18px rgba(180, 35, 24, 0.16);
+    }
+
+    .button.danger:hover { background: #912018; }
+
+    .icon-button {
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .icon-button.neutral {
+      color: var(--accent);
+    }
+
+    .icon-button:disabled,
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px 14px;
+      background: var(--panel-strong);
+      min-height: 82px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f3f6fb;
+      color: #354054;
+      color: #354054;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    .row-lesson { background: var(--lesson); }
+    .row-break { background: var(--break); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #263348;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .row-break .pill { background: #dff7ec; color: #146146; }
+    .row-lesson .pill { background: #dbeafe; color: #1e4f94; }
+
+    .edit-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .edit-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1.25fr 0.85fr 34px;
+      gap: 8px;
+      align-items: end;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-strong);
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    label, .field span {
+      color: #354054;
+      font-weight: 650;
+      font-size: 13px;
+    }
+
+    input[type="file"], input[type="number"], input[type="time"], input[type="text"], textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 10px;
+      background: #ffffff;
+      color: var(--text);
+      min-height: 40px;
+    }
+
+    input[type="range"] { width: 100%; }
+
+    textarea {
+      resize: vertical;
+      min-height: 300px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .note {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .alerts, .playlist-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .alert {
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      background: var(--panel-strong);
+    }
+
+    .alert.ok { border-color: #b9dfd2; background: #effaf6; color: var(--ok); }
+    .alert.warn { border-color: #ead2a8; background: #fff8e9; color: var(--warn); }
+    .alert.danger { border-color: #e0b6b6; background: #fff0f0; color: var(--danger); }
+
+    .playlist-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--panel-strong);
+    }
+
+    .playlist-card h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .playlist-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .track-count {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .track-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 34px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .track.active {
+      border-color: #93b7ed;
+      background: #edf4ff;
+    }
+
+    .track span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .now-playing {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f0f8f4;
+      border: 1px solid #c8e6d7;
+      color: var(--ok);
+      min-height: 84px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .now-title {
+      display: grid;
+      gap: 2px;
+    }
+
+    .now-title span {
+      font-size: 13px;
+      color: #4d786b;
+      font-weight: 650;
+    }
+
+    .now-title strong {
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .transport {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .transport .button {
+      min-height: 38px;
+      padding: 8px 10px;
+      box-shadow: none;
+    }
+
+    .transport-status {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr {
+      transition: outline-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 1000px) {
+      .grid, .status { grid-template-columns: 1fr; }
+      header { display: block; }
+      .toolbar { margin-top: 16px; }
+      .edit-row { grid-template-columns: 1fr 1fr; }
+      .edit-row .icon-button { width: 100%; }
+      th, td { padding: 9px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>Музыка на переменах</h1>
+        <p class="lead">Администратор редактирует расписание, выбирает плейлист для каждой перемены и оставляет эту страницу открытой в браузере.</p>
+      </div>
+      <div class="toolbar">
+        <button class="button" id="armButton" type="button">Включить дежурство</button>
+        <button class="button danger hidden" id="stopButton" type="button">Остановить</button>
+        <button class="button secondary" id="logoutButton" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Расписание</h2>
+          <button class="button secondary" id="addLesson" type="button">Добавить урок</button>
+        </div>
+        <div class="panel-body">
+          <div class="status">
+            <div class="metric">
+              <span>Текущее время</span>
+              <strong id="currentTime">--:--:--</strong>
+            </div>
+            <div class="metric">
+              <span>Сейчас</span>
+              <strong id="currentState">Ожидание запуска</strong>
+            </div>
+            <div class="metric">
+              <span>Следующее событие</span>
+              <strong id="nextEvent">--</strong>
+            </div>
+          </div>
+
+          <table aria-label="Просмотр расписания">
+            <thead>
+              <tr>
+                <th>Тип</th>
+                <th>Время</th>
+                <th>Плейлист</th>
+                <th>Громкость</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Плейлисты</h2>
+        </div>
+        <div class="panel-body">
+          <div class="playlist-list" id="playlistList"></div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="timezoneSelect">Часовой пояс расписания</label>
+            <select id="timezoneSelect">
+              <option value="Europe/Riga">Europe/Riga</option>
+              <option value="Europe/Kiev">Europe/Kiev</option>
+              <option value="Europe/Moscow">Europe/Moscow</option>
+              <option value="Europe/Vilnius">Europe/Vilnius</option>
+              <option value="Europe/Tallinn">Europe/Tallinn</option>
+              <option value="UTC">UTC</option>
+              <option value="custom">Другой...</option>
+            </select>
+            <input class="hidden" id="timezoneCustom" type="text" placeholder="Например: Europe/Riga">
+            <p class="note">По этому поясу считается начало уроков и перемен.</p>
+          </div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="volume">Общая громкость: <span id="volumeValue">60</span>%</label>
+            <input id="volume" type="range" min="0" max="100" value="60">
+          </div>
+          <div class="now-playing">
+            <div class="now-title">
+              <span>Сейчас играет</span>
+              <strong id="currentTrackName">Ничего не играет</strong>
+            </div>
+            <div class="transport">
+              <button class="button secondary" id="prevTrack" type="button" title="Предыдущий трек">‹</button>
+              <div class="transport-status" id="nowPlaying">Ожидаем ближайшую перемену.</div>
+              <button class="button secondary" id="nextTrack" type="button" title="Следующий трек">›</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" style="margin-top: 18px;">
+      <div class="panel-head">
+        <h2>Редактирование уроков и перемен</h2>
+      </div>
+      <div class="panel-body">
+        <div class="edit-grid" id="editorRows"></div>
+        <p class="note">Каждая строка содержит урок и перемену после него. Для последнего урока перемену можно выключить.</p>
+      </div>
+    </section>
+
+    <section class="grid" style="margin-top: 18px;">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Проверка</h2>
+        </div>
+        <div class="panel-body">
+          <div class="alerts" id="alerts"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>JSON для backend</h2>
+          <button class="button secondary" id="copyJson" type="button">Скопировать</button>
+        </div>
+        <div class="panel-body">
+          <textarea id="configJson" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="player" preload="auto"></audio>
+
+  <script>
+    const api = {
+      async getConfig() {
+        const response = await fetch("/api/config");
+        if (!response.ok) throw new Error("Не удалось загрузить конфиг");
+        return response.json();
+      },
+      async getServerTime() {
+        const response = await fetch("/api/time");
+        if (!response.ok) throw new Error("Не удалось получить время сервера");
+        return response.json();
+      },
+      async saveConfig(value) {
+        const response = await fetch("/api/config", {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(value)
+        });
+        if (!response.ok) throw new Error("Не удалось сохранить конфиг");
+        return response.json();
+      },
+      async uploadTracks(playlistId, files) {
+        const formData = new FormData();
+        Array.from(files).forEach((file) => formData.append("tracks", file));
+        const response = await fetch(`/api/playlists/${encodeURIComponent(playlistId)}/tracks`, {
+          method: "POST",
+          body: formData
+        });
+        if (!response.ok) throw new Error("Не удалось загрузить треки");
+        return response.json();
+      },
+      async deleteTrack(playlistId, trackId) {
+        const response = await fetch(`/api/playlists/${encodeURIComponent(playlistId)}/tracks/${encodeURIComponent(trackId)}`, {
+          method: "DELETE"
+        });
+        if (!response.ok) throw new Error("Не удалось удалить трек");
+        return response.json();
+      },
+      async logout() {
+        await fetch("/api/logout", { method: "POST" });
+      }
+    };
+
+    const playlistDefinitions = [
+      { id: "playlist_1", title: "Плейлист 1", description: "Можно назначить на любую перемену" },
+      { id: "playlist_2", title: "Плейлист 2", description: "Можно назначить на любую перемену" },
+      { id: "playlist_3", title: "Плейлист 3", description: "Можно назначить на любую перемену" }
+    ];
+
+    let config = {
+      school_name: "Школа",
+      timezone: "Europe/Riga",
+      default_playlist: "playlist_1",
+      volume: 60,
+      schedule: [
+        {
+          name: "Обычный учебный день",
+          days: ["mon", "tue", "wed", "thu", "fri"],
+          lessons: [
+            { lesson_number: 1, start: "08:30", end: "09:15" },
+            { lesson_number: 2, start: "09:25", end: "10:10" },
+            { lesson_number: 3, start: "10:30", end: "11:15" },
+            { lesson_number: 4, start: "11:25", end: "12:10" },
+            { lesson_number: 5, start: "12:30", end: "13:15" },
+            { lesson_number: 6, start: "14:00", end: "14:45" },
+            { lesson_number: 7, start: "14:55", end: "15:40" },
+            { lesson_number: 8, start: "16:00", end: "16:45" },
+            { lesson_number: 9, start: "16:55", end: "17:40" }
+          ],
+          breaks: [
+            { after_lesson: 1, start: "09:15", end: "09:25", playlist: "playlist_1", volume: 55 },
+            { after_lesson: 2, start: "10:10", end: "10:30", playlist: "playlist_2", volume: 60 },
+            { after_lesson: 3, start: "11:15", end: "11:25", playlist: "playlist_1", volume: 55 },
+            { after_lesson: 4, start: "12:10", end: "12:30", playlist: "playlist_2", volume: 60 },
+            { after_lesson: 5, start: "13:15", end: "14:00", playlist: "playlist_3", volume: 60 },
+            { after_lesson: 6, start: "14:45", end: "14:55", playlist: "playlist_1", volume: 55 },
+            { after_lesson: 7, start: "15:40", end: "16:00", playlist: "playlist_2", volume: 60 },
+            { after_lesson: 8, start: "16:45", end: "16:55", playlist: "playlist_1", volume: 55 }
+          ]
+        }
+      ],
+      playlists: playlistDefinitions.map((playlist) => ({ id: playlist.id, name: playlist.title, tracks: [] })),
+      special_days: [],
+      holidays: [],
+      playback_rules: {
+        start_on_break_start: true,
+        stop_on_lesson_start: true,
+        fade_in_seconds: 3,
+        fade_out_seconds: 2,
+        shuffle: true,
+        repeat: true
+      },
+      browser_playback: {
+        enabled: true,
+        requires_page_open: true,
+        requires_user_click_to_start_audio: true
+      }
+    };
+
+    const els = {
+      armButton: document.querySelector("#armButton"),
+      stopButton: document.querySelector("#stopButton"),
+      logoutButton: document.querySelector("#logoutButton"),
+      addLesson: document.querySelector("#addLesson"),
+      scheduleBody: document.querySelector("#scheduleBody"),
+      editorRows: document.querySelector("#editorRows"),
+      playlistList: document.querySelector("#playlistList"),
+      currentTrackName: document.querySelector("#currentTrackName"),
+      prevTrack: document.querySelector("#prevTrack"),
+      nextTrack: document.querySelector("#nextTrack"),
+      currentTime: document.querySelector("#currentTime"),
+      currentState: document.querySelector("#currentState"),
+      nextEvent: document.querySelector("#nextEvent"),
+      alerts: document.querySelector("#alerts"),
+      configJson: document.querySelector("#configJson"),
+      copyJson: document.querySelector("#copyJson"),
+      player: document.querySelector("#player"),
+      timezoneSelect: document.querySelector("#timezoneSelect"),
+      timezoneCustom: document.querySelector("#timezoneCustom"),
+      volume: document.querySelector("#volume"),
+      volumeValue: document.querySelector("#volumeValue"),
+      nowPlaying: document.querySelector("#nowPlaying")
+    };
+
+    const playlists = Object.fromEntries(playlistDefinitions.map((playlist) => [playlist.id, []]));
+    let saveTimer = 0;
+    let ready = false;
+    let serverClockOffsetMs = 0;
+    let armed = false;
+    let activeBreakKey = "";
+    let activePlaylist = "";
+    let currentTrackIndex = -1;
+    let currentTrackId = "";
+    let fadeTimer = 0;
+
+    function schedule() {
+      return config.schedule[0];
+    }
+
+    function toMinutes(value) {
+      const [hours, minutes] = value.split(":").map(Number);
+      return hours * 60 + minutes;
+    }
+
+    function schoolDate() {
+      return new Date(Date.now() + serverClockOffsetMs);
+    }
+
+    function clockParts(date) {
+      const formatter = new Intl.DateTimeFormat("ru-RU", {
+        timeZone: config.timezone || "Europe/Riga",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const parts = Object.fromEntries(formatter.formatToParts(date).map((part) => [part.type, part.value]));
+      return {
+        hours: Number(parts.hour),
+        minutes: Number(parts.minute),
+        seconds: Number(parts.second)
+      };
+    }
+
+    function toClock(date) {
+      const parts = clockParts(date);
+      return `${String(parts.hours).padStart(2, "0")}:${String(parts.minutes).padStart(2, "0")}:${String(parts.seconds).padStart(2, "0")}`;
+    }
+
+    function isValidTimezone(value) {
+      try {
+        new Intl.DateTimeFormat("ru-RU", { timeZone: value }).format(new Date());
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function renderTimezoneControl() {
+      const timezone = config.timezone || "Europe/Riga";
+      const option = Array.from(els.timezoneSelect.options).find((item) => item.value === timezone);
+      if (option) {
+        els.timezoneSelect.value = timezone;
+        els.timezoneCustom.classList.add("hidden");
+      } else {
+        els.timezoneSelect.value = "custom";
+        els.timezoneCustom.classList.remove("hidden");
+      }
+      els.timezoneCustom.value = timezone;
+    }
+
+    function playlistTitle(id) {
+      return playlistDefinitions.find((playlist) => playlist.id === id)?.title || id;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function getBreak(lessonNumber) {
+      return schedule().breaks.find((item) => item.after_lesson === lessonNumber);
+    }
+
+    function getRows() {
+      const rows = [];
+      schedule().lessons.forEach((lesson) => {
+        rows.push({
+          type: "lesson",
+          label: `${lesson.lesson_number} урок`,
+          start: lesson.start,
+          end: lesson.end,
+          playlist: "",
+          volume: "",
+          lesson_number: lesson.lesson_number
+        });
+
+        const schoolBreak = getBreak(lesson.lesson_number);
+        if (schoolBreak) {
+          rows.push({
+            type: "break",
+            label: "Перемена",
+            start: schoolBreak.start,
+            end: schoolBreak.end,
+            playlist: schoolBreak.playlist,
+            volume: schoolBreak.volume,
+            after_lesson: schoolBreak.after_lesson
+          });
+        }
+      });
+      return rows.sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+    }
+
+    function renderSchedule() {
+      els.scheduleBody.innerHTML = getRows().map((row) => {
+        const className = row.type === "lesson" ? "row-lesson" : "row-break";
+        const playlist = row.playlist ? playlistTitle(row.playlist) : "Музыка выключена";
+        const volume = row.volume === "" ? "-" : `${row.volume}%`;
+        return `
+          <tr class="${className}" data-start="${row.start}" data-end="${row.end}" data-type="${row.type}">
+            <td><span class="pill">${row.label}</span></td>
+            <td>${row.start}-${row.end}</td>
+            <td>${playlist}</td>
+            <td>${volume}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderEditor() {
+      els.editorRows.innerHTML = schedule().lessons.map((lesson, index) => {
+        const schoolBreak = getBreak(lesson.lesson_number);
+        const hasBreak = Boolean(schoolBreak);
+        const breakStart = schoolBreak?.start || lesson.end;
+        const nextLesson = schedule().lessons[index + 1];
+        const breakEnd = schoolBreak?.end || nextLesson?.start || lesson.end;
+        const playlist = schoolBreak?.playlist || config.default_playlist;
+        const volume = schoolBreak?.volume ?? config.volume;
+        const options = playlistDefinitions.map((item) => (
+          `<option value="${item.id}" ${item.id === playlist ? "selected" : ""}>${item.title}</option>`
+        )).join("");
+
+        return `
+          <div class="edit-row" data-lesson="${lesson.lesson_number}">
+            <div class="field">
+              <span>Урок</span>
+              <input type="text" value="${lesson.lesson_number}" readonly>
+            </div>
+            <div class="field">
+              <span>Начало урока</span>
+              <input type="time" data-field="lesson_start" value="${lesson.start}">
+            </div>
+            <div class="field">
+              <span>Конец урока</span>
+              <input type="time" data-field="lesson_end" value="${lesson.end}">
+            </div>
+            <div class="field">
+              <span>Перемена после урока</span>
+              <select data-field="break_enabled">
+                <option value="yes" ${hasBreak ? "selected" : ""}>Включена</option>
+                <option value="no" ${!hasBreak ? "selected" : ""}>Выключена</option>
+              </select>
+            </div>
+            <div class="field">
+              <span>Громкость</span>
+              <input type="number" min="0" max="100" data-field="break_volume" value="${volume}">
+            </div>
+            <button class="icon-button" type="button" data-action="remove-lesson" title="Удалить урок">×</button>
+            <div class="field">
+              <span>Начало перемены</span>
+              <input type="time" data-field="break_start" value="${breakStart}" ${!hasBreak ? "disabled" : ""}>
+            </div>
+            <div class="field">
+              <span>Конец перемены</span>
+              <input type="time" data-field="break_end" value="${breakEnd}" ${!hasBreak ? "disabled" : ""}>
+            </div>
+            <div class="field">
+              <span>Плейлист</span>
+              <select data-field="break_playlist" ${!hasBreak ? "disabled" : ""}>${options}</select>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPlaylists() {
+      els.playlistList.innerHTML = playlistDefinitions.map((playlist) => {
+        const tracks = playlists[playlist.id];
+        const trackList = tracks.length
+          ? tracks.map((track, index) => `
+              <div class="track ${track.id === currentTrackId ? "active" : ""}">
+                <button class="icon-button neutral" type="button" data-action="play-track" data-playlist="${playlist.id}" data-track="${track.id}" title="Включить трек">▶</button>
+                <span title="${escapeHtml(track.name)}">${index + 1}. ${escapeHtml(track.name)}</span>
+                <button class="icon-button" type="button" data-action="delete-track" data-playlist="${playlist.id}" data-track="${track.id}" title="Убрать трек">×</button>
+              </div>
+            `).join("")
+          : `<p class="note">Треки еще не выбраны.</p>`;
+
+        return `
+          <div class="playlist-card">
+            <div class="playlist-head">
+              <h3>${playlist.title}</h3>
+              <span class="track-count">${tracks.length} треков</span>
+            </div>
+            <p class="note">${playlist.description}</p>
+            <input type="file" accept="audio/*" multiple data-playlist-input="${playlist.id}">
+            <div class="track-list">${trackList}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncConfigPlaylists() {
+      config.playlists = playlistDefinitions.map((playlist) => ({
+        id: playlist.id,
+        name: playlist.title,
+        tracks: playlists[playlist.id]
+      }));
+    }
+
+    function validateSchedule() {
+      const rows = getRows();
+      const messages = [];
+      const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+      rows.forEach((row) => {
+        if (!timePattern.test(row.start) || !timePattern.test(row.end)) {
+          messages.push({ type: "danger", text: `${row.label}: время должно быть в формате HH:MM.` });
+        } else if (toMinutes(row.end) <= toMinutes(row.start)) {
+          messages.push({ type: "danger", text: `${row.label}: конец должен быть позже начала.` });
+        }
+      });
+
+      for (let index = 0; index < rows.length - 1; index += 1) {
+        const current = rows[index];
+        const next = rows[index + 1];
+        if (toMinutes(current.end) > toMinutes(next.start)) {
+          messages.push({
+            type: "danger",
+            text: `${current.label} ${current.start}-${current.end} пересекается с ${next.label} ${next.start}-${next.end}.`
+          });
+        }
+        if (current.type === "break" && next.type === "lesson" && toMinutes(current.end) > toMinutes(next.start)) {
+          messages.push({ type: "danger", text: "Перемена заходит на урок. Музыка не будет безопасной до исправления." });
+        }
+      }
+
+      schedule().breaks.forEach((schoolBreak) => {
+        const lesson = schedule().lessons.find((item) => item.lesson_number === schoolBreak.after_lesson);
+        const nextLesson = schedule().lessons.find((item) => item.lesson_number === schoolBreak.after_lesson + 1);
+        if (lesson && schoolBreak.start !== lesson.end) {
+          messages.push({ type: "warn", text: `Перемена после ${lesson.lesson_number} урока начинается не в конец урока (${lesson.end}).` });
+        }
+        if (nextLesson && toMinutes(schoolBreak.end) > toMinutes(nextLesson.start)) {
+          messages.push({ type: "danger", text: `Перемена после ${schoolBreak.after_lesson} урока заканчивается после начала следующего урока.` });
+        }
+      });
+
+      if (messages.length === 0) {
+        messages.push({ type: "ok", text: "Конфликтов не найдено: музыка не попадает на уроки." });
+      }
+
+      els.alerts.innerHTML = messages.map((message) => `<div class="alert ${message.type}">${message.text}</div>`).join("");
+    }
+
+    function renderConfig() {
+      syncConfigPlaylists();
+      els.configJson.value = JSON.stringify(config, null, 2);
+      queueSaveConfig();
+    }
+
+    function queueSaveConfig() {
+      if (!ready) return;
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(async () => {
+        try {
+          config = await api.saveConfig(config);
+          hydratePlaylistsFromConfig();
+          els.configJson.value = JSON.stringify(config, null, 2);
+        } catch (error) {
+          els.nowPlaying.textContent = `Ошибка сохранения: ${error.message}`;
+        }
+      }, 500);
+    }
+
+    function hydratePlaylistsFromConfig() {
+      playlistDefinitions.forEach((definition) => {
+        const saved = config.playlists?.find((playlist) => playlist.id === definition.id);
+        playlists[definition.id] = Array.isArray(saved?.tracks) ? saved.tracks : [];
+      });
+      renderTimezoneControl();
+      els.volume.value = config.volume;
+      els.volumeValue.textContent = config.volume;
+    }
+
+    function renderAll() {
+      schedule().breaks = schedule().breaks
+        .filter((schoolBreak) => schedule().lessons.some((lesson) => lesson.lesson_number === schoolBreak.after_lesson))
+        .sort((a, b) => a.after_lesson - b.after_lesson);
+      renderSchedule();
+      renderEditor();
+      renderPlaylists();
+      validateSchedule();
+      renderConfig();
+    }
+
+    function updateFromEditor(target) {
+      const row = target.closest(".edit-row");
+      if (!row) return;
+
+      const oldLessonNumber = Number(row.dataset.lesson);
+      const lesson = schedule().lessons.find((item) => item.lesson_number === oldLessonNumber);
+      let schoolBreak = getBreak(oldLessonNumber);
+      const field = target.dataset.field;
+
+      if (field === "lesson_start") lesson.start = target.value;
+      if (field === "lesson_end") {
+        lesson.end = target.value;
+        if (schoolBreak) schoolBreak.start = target.value;
+      }
+      if (field === "break_enabled") {
+        if (target.value === "yes" && !schoolBreak) {
+          const nextLesson = schedule().lessons.find((item) => item.lesson_number === oldLessonNumber + 1);
+          schedule().breaks.push({
+            after_lesson: oldLessonNumber,
+            start: lesson.end,
+            end: nextLesson?.start || lesson.end,
+            playlist: config.default_playlist,
+            volume: config.volume
+          });
+        }
+        if (target.value === "no") {
+          schedule().breaks = schedule().breaks.filter((item) => item.after_lesson !== oldLessonNumber);
+        }
+      }
+
+      schoolBreak = getBreak(oldLessonNumber);
+      if (schoolBreak) {
+        if (field === "break_start") schoolBreak.start = target.value;
+        if (field === "break_end") schoolBreak.end = target.value;
+        if (field === "break_playlist") schoolBreak.playlist = target.value;
+        if (field === "break_volume") schoolBreak.volume = Math.max(0, Math.min(100, Number(target.value)));
+      }
+
+      renderAll();
+    }
+
+    async function addTracks(playlistId, files) {
+      if (!files.length) return;
+      els.nowPlaying.textContent = "Загружаю треки на сервер...";
+      try {
+        const result = await api.uploadTracks(playlistId, files);
+        config = result.config;
+        hydratePlaylistsFromConfig();
+        renderAll();
+        updateNowPlaying();
+      } catch (error) {
+        els.nowPlaying.textContent = `Ошибка загрузки: ${error.message}`;
+      }
+    }
+
+    async function removeTrack(playlistId, trackId) {
+      try {
+        const deletingCurrentTrack = trackId === currentTrackId;
+        const result = await api.deleteTrack(playlistId, trackId);
+        config = result.config;
+        hydratePlaylistsFromConfig();
+        if (deletingCurrentTrack) stopPlayback("Текущий трек удален.");
+        renderAll();
+        updateNowPlaying();
+      } catch (error) {
+        els.nowPlaying.textContent = `Ошибка удаления: ${error.message}`;
+      }
+    }
+
+    function getCurrentRow(now) {
+      const parts = clockParts(now);
+      const exactMinutes = parts.hours * 60 + parts.minutes + parts.seconds / 60;
+      return getRows().find((row) => exactMinutes >= toMinutes(row.start) && exactMinutes < toMinutes(row.end));
+    }
+
+    function getNextEvent(now) {
+      const parts = clockParts(now);
+      const minutes = parts.hours * 60 + parts.minutes + parts.seconds / 60;
+      const next = getRows().find((row) => toMinutes(row.start) > minutes);
+      return next ? `${next.start} - ${next.label}` : "На сегодня событий больше нет";
+    }
+
+    function pickTrack(playlistName, direction = 1) {
+      const list = playlists[playlistName] || [];
+      if (!list.length) return null;
+      if (config.playback_rules.shuffle) {
+        currentTrackIndex = Math.floor(Math.random() * list.length);
+      } else {
+        currentTrackIndex = (currentTrackIndex + direction + list.length) % list.length;
+      }
+      return list[currentTrackIndex];
+    }
+
+    function findTrackIndex(playlistName, trackId) {
+      return (playlists[playlistName] || []).findIndex((track) => track.id === trackId);
+    }
+
+    function fadeTo(targetVolume, seconds, onDone) {
+      window.clearInterval(fadeTimer);
+      const startVolume = els.player.volume;
+      const steps = Math.max(1, seconds * 10);
+      let step = 0;
+      fadeTimer = window.setInterval(() => {
+        step += 1;
+        const progress = Math.min(1, step / steps);
+        els.player.volume = startVolume + (targetVolume - startVolume) * progress;
+        if (progress >= 1) {
+          window.clearInterval(fadeTimer);
+          if (onDone) onDone();
+        }
+      }, 100);
+    }
+
+    async function startBreak(row) {
+      const breakKey = `${row.start}-${row.end}-${row.playlist}`;
+      if (activeBreakKey === breakKey && !els.player.paused) return;
+      activeBreakKey = breakKey;
+      activePlaylist = row.playlist || config.default_playlist;
+      currentTrackIndex = -1;
+      await playNextTrack(1);
+    }
+
+    async function playNextTrack(direction = 1) {
+      if (!activePlaylist) {
+        els.nowPlaying.textContent = "Сначала должна начаться перемена с назначенным плейлистом.";
+        return;
+      }
+      const track = pickTrack(activePlaylist, direction);
+      await playTrack(track);
+    }
+
+    async function playSelectedTrack(playlistId, trackId) {
+      const nowRow = getCurrentRow(schoolDate());
+      if (!nowRow || nowRow.type !== "break") {
+        els.nowPlaying.textContent = "Ручной запуск доступен только во время перемены.";
+        return;
+      }
+
+      const breakPlaylist = nowRow.playlist || config.default_playlist;
+      if (playlistId !== breakPlaylist) {
+        els.nowPlaying.textContent = `Сейчас назначен ${playlistTitle(breakPlaylist)}. Выберите трек из него.`;
+        return;
+      }
+
+      activeBreakKey = `${nowRow.start}-${nowRow.end}-${breakPlaylist}`;
+      activePlaylist = breakPlaylist;
+      currentTrackIndex = findTrackIndex(activePlaylist, trackId);
+      await playTrack((playlists[activePlaylist] || [])[currentTrackIndex]);
+    }
+
+    async function playTrack(track) {
+      if (!track) {
+        els.nowPlaying.textContent = `Перемена идет, но в ${playlistTitle(activePlaylist)} нет треков.`;
+        els.currentTrackName.textContent = "Ничего не играет";
+        return;
+      }
+
+      els.player.src = track.url;
+      els.player.volume = 0;
+      els.player.loop = false;
+      currentTrackId = track.id;
+      try {
+        await els.player.play();
+        fadeTo(config.volume / 100, config.playback_rules.fade_in_seconds);
+        updateNowPlaying(track.name);
+        renderPlaylists();
+      } catch (error) {
+        els.nowPlaying.textContent = "Браузер заблокировал звук. Нажмите «Включить дежурство» еще раз.";
+        armed = false;
+        els.armButton.classList.remove("hidden");
+        els.stopButton.classList.add("hidden");
+      }
+    }
+
+    function stopPlayback(reason) {
+      activeBreakKey = "";
+      activePlaylist = "";
+      currentTrackId = "";
+      fadeTo(0, config.playback_rules.fade_out_seconds, () => {
+        els.player.pause();
+        els.player.removeAttribute("src");
+        els.player.load();
+        renderPlaylists();
+        updateNowPlaying(reason || "Музыка остановлена.");
+      });
+    }
+
+    function updateNowPlaying(trackName) {
+      if (trackName) {
+        els.currentTrackName.textContent = trackName;
+        els.nowPlaying.textContent = `${playlistTitle(activePlaylist)} - трек ${currentTrackIndex + 1}`;
+        return;
+      }
+      els.currentTrackName.textContent = "Ничего не играет";
+      els.nowPlaying.textContent = armed ? "Ожидаем ближайшую перемену." : "Дежурство выключено.";
+    }
+
+    function tick() {
+      const now = schoolDate();
+      const row = getCurrentRow(now);
+      els.currentTime.textContent = toClock(now);
+      els.nextEvent.textContent = getNextEvent(now);
+
+      document.querySelectorAll("tbody tr").forEach((tr) => { tr.style.outline = ""; });
+
+      if (row) {
+        els.currentState.textContent = row.label;
+        const activeRow = document.querySelector(`tr[data-start="${row.start}"][data-end="${row.end}"]`);
+        if (activeRow) {
+          activeRow.style.outline = "3px solid #ffffff";
+          activeRow.style.outlineOffset = "-3px";
+        }
+      } else {
+        els.currentState.textContent = "Вне расписания";
+      }
+
+      if (!armed) return;
+      if (row && row.type === "break") {
+        startBreak(row);
+      } else if (!els.player.paused || activeBreakKey) {
+        stopPlayback(row && row.type === "lesson" ? "Начался урок, музыка остановлена." : "Перемена закончилась.");
+      }
+    }
+
+    els.armButton.addEventListener("click", () => {
+      armed = true;
+      els.armButton.classList.add("hidden");
+      els.stopButton.classList.remove("hidden");
+      updateNowPlaying();
+      tick();
+    });
+
+    els.stopButton.addEventListener("click", () => {
+      armed = false;
+      els.armButton.classList.remove("hidden");
+      els.stopButton.classList.add("hidden");
+      stopPlayback("Дежурство остановлено администратором.");
+    });
+
+    els.logoutButton.addEventListener("click", async () => {
+      await api.logout();
+      window.location.href = "/login";
+    });
+
+    els.addLesson.addEventListener("click", () => {
+      const lessons = schedule().lessons;
+      const last = lessons[lessons.length - 1];
+      const start = last ? last.end : "08:30";
+      const endMinutes = toMinutes(start) + 45;
+      const end = `${String(Math.floor(endMinutes / 60)).padStart(2, "0")}:${String(endMinutes % 60).padStart(2, "0")}`;
+      lessons.push({ lesson_number: lessons.length + 1, start, end });
+      renderAll();
+    });
+
+    els.editorRows.addEventListener("change", (event) => updateFromEditor(event.target));
+    els.editorRows.addEventListener("click", (event) => {
+      if (event.target.dataset.action !== "remove-lesson") return;
+      const row = event.target.closest(".edit-row");
+      const lessonNumber = Number(row.dataset.lesson);
+      schedule().lessons = schedule().lessons.filter((lesson) => lesson.lesson_number !== lessonNumber);
+      schedule().breaks = schedule().breaks.filter((schoolBreak) => schoolBreak.after_lesson !== lessonNumber);
+      schedule().lessons.forEach((lesson) => {
+        if (lesson.lesson_number > lessonNumber) lesson.lesson_number -= 1;
+      });
+      schedule().breaks.forEach((schoolBreak) => {
+        if (schoolBreak.after_lesson > lessonNumber) schoolBreak.after_lesson -= 1;
+      });
+      renderAll();
+    });
+
+    els.playlistList.addEventListener("change", (event) => {
+      const playlistId = event.target.dataset.playlistInput;
+      if (!playlistId) return;
+      addTracks(playlistId, event.target.files);
+      event.target.value = "";
+    });
+
+    els.playlistList.addEventListener("click", (event) => {
+      const action = event.target.dataset.action;
+      const playlistId = event.target.dataset.playlist;
+      const trackId = event.target.dataset.track;
+      if (!playlistId || trackId === undefined) return;
+      if (action === "play-track") playSelectedTrack(playlistId, trackId);
+      if (action === "delete-track") removeTrack(playlistId, trackId);
+    });
+
+    els.prevTrack.addEventListener("click", () => playNextTrack(-1));
+    els.nextTrack.addEventListener("click", () => playNextTrack(1));
+
+    els.volume.addEventListener("input", () => {
+      config.volume = Number(els.volume.value);
+      els.volumeValue.textContent = config.volume;
+      if (!els.player.paused) els.player.volume = config.volume / 100;
+      renderConfig();
+    });
+
+    els.timezoneSelect.addEventListener("change", () => {
+      if (els.timezoneSelect.value === "custom") {
+        els.timezoneCustom.classList.remove("hidden");
+        els.timezoneCustom.focus();
+        return;
+      }
+      config.timezone = els.timezoneSelect.value;
+      renderConfig();
+      tick();
+    });
+
+    els.timezoneCustom.addEventListener("change", () => {
+      const value = els.timezoneCustom.value.trim();
+      if (!isValidTimezone(value)) {
+        els.nowPlaying.textContent = "Часовой пояс не распознан. Пример: Europe/Riga";
+        renderTimezoneControl();
+        return;
+      }
+      config.timezone = value;
+      renderConfig();
+      tick();
+    });
+
+    els.player.addEventListener("ended", () => {
+      if (armed && activePlaylist && config.playback_rules.repeat) playNextTrack(1);
+    });
+
+    els.copyJson.addEventListener("click", async () => {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(els.configJson.value);
+      } else {
+        els.configJson.select();
+        document.execCommand("copy");
+      }
+      els.copyJson.textContent = "Скопировано";
+      window.setTimeout(() => { els.copyJson.textContent = "Скопировать"; }, 1400);
+    });
+
+    async function bootstrap() {
+      try {
+        config = await api.getConfig();
+        const serverTime = await api.getServerTime();
+        serverClockOffsetMs = serverTime.epoch_ms - Date.now();
+        hydratePlaylistsFromConfig();
+        ready = true;
+        renderAll();
+        tick();
+        window.setInterval(tick, 1000);
+      } catch (error) {
+        els.nowPlaying.textContent = `Backend недоступен: ${error.message}`;
+        els.alerts.innerHTML = `<div class="alert danger">Откройте страницу через web-сервер, а не как файл.</div>`;
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

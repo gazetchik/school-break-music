@@ -1,0 +1,238 @@
+{
+  "school_name": "Школа",
+  "timezone": "Europe/Riga",
+  "default_playlist": "playlist_1",
+  "volume": 53,
+  "schedule": [
+    {
+      "name": "Обычный учебный день",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "start": "08:30",
+          "end": "09:15"
+        },
+        {
+          "lesson_number": 2,
+          "start": "09:25",
+          "end": "10:10"
+        },
+        {
+          "lesson_number": 3,
+          "start": "10:30",
+          "end": "11:15"
+        },
+        {
+          "lesson_number": 4,
+          "start": "11:25",
+          "end": "12:10"
+        },
+        {
+          "lesson_number": 5,
+          "start": "12:30",
+          "end": "13:15"
+        },
+        {
+          "lesson_number": 6,
+          "start": "14:00",
+          "end": "14:45"
+        },
+        {
+          "lesson_number": 7,
+          "start": "14:55",
+          "end": "15:40"
+        },
+        {
+          "lesson_number": 8,
+          "start": "16:00",
+          "end": "16:45"
+        },
+        {
+          "lesson_number": 9,
+          "start": "16:55",
+          "end": "17:40"
+        }
+      ],
+      "breaks": [
+        {
+          "after_lesson": 1,
+          "start": "09:15",
+          "end": "09:25",
+          "playlist": "playlist_1",
+          "volume": 55
+        },
+        {
+          "after_lesson": 2,
+          "start": "10:10",
+          "end": "10:30",
+          "playlist": "playlist_1",
+          "volume": 60
+        },
+        {
+          "after_lesson": 3,
+          "start": "11:15",
+          "end": "11:25",
+          "playlist": "playlist_1",
+          "volume": 55
+        },
+        {
+          "after_lesson": 4,
+          "start": "12:10",
+          "end": "12:30",
+          "playlist": "playlist_1",
+          "volume": 60
+        },
+        {
+          "after_lesson": 5,
+          "start": "13:15",
+          "end": "14:00",
+          "playlist": "playlist_2",
+          "volume": 60
+        },
+        {
+          "after_lesson": 6,
+          "start": "14:45",
+          "end": "14:55",
+          "playlist": "playlist_1",
+          "volume": 55
+        },
+        {
+          "after_lesson": 7,
+          "start": "15:40",
+          "end": "16:00",
+          "playlist": "playlist_1",
+          "volume": 60
+        },
+        {
+          "after_lesson": 8,
+          "start": "16:45",
+          "end": "16:55",
+          "playlist": "playlist_1",
+          "volume": 55
+        }
+      ]
+    }
+  ],
+  "playlists": [
+    {
+      "id": "playlist_1",
+      "name": "Плейлист 1",
+      "tracks": [
+        {
+          "id": "101051d6-a065-43cd-bf9a-ee2a69132cfe",
+          "name": "01 - Giuliano Rodrigues, dubwve - Echoes Flow (Original Mix).mp3",
+          "file": "1778228094478-af073c99-8b6c-4d6f-8a10-33299bd44cee-01_-_Giuliano_Rodrigues_dubwve_-_Echoes_Flow_Original_Mix_.mp3",
+          "url": "/uploads/1778228094478-af073c99-8b6c-4d6f-8a10-33299bd44cee-01_-_Giuliano_Rodrigues_dubwve_-_Echoes_Flow_Original_Mix_.mp3",
+          "size": 13002002,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T08:14:54.486Z"
+        },
+        {
+          "id": "0e114679-b824-4436-86bc-1efcb4614d76",
+          "name": "02 - Andy Inchausti, El Remolón, Jazmín Prodan - Amor de Primavera.mp3",
+          "file": "1778228094487-743ef3b8-712d-48a6-b21c-b23cfe3d505c-02_-_Andy_Inchausti_El_Remol_n_Jazm_n_Prodan_-_Amor_de_Primavera.mp3",
+          "url": "/uploads/1778228094487-743ef3b8-712d-48a6-b21c-b23cfe3d505c-02_-_Andy_Inchausti_El_Remol_n_Jazm_n_Prodan_-_Amor_de_Primavera.mp3",
+          "size": 12165051,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T08:14:54.492Z"
+        },
+        {
+          "id": "5105c4d2-6899-414b-97d6-03599b9aebaa",
+          "name": "03 - Buddha Bar, EASTERN WIZARD - Chant of the Blue Wolf.mp3",
+          "file": "1778228094492-66c122c8-9cb1-452d-b2ad-6bd10c801bfb-03_-_Buddha_Bar_EASTERN_WIZARD_-_Chant_of_the_Blue_Wolf.mp3",
+          "url": "/uploads/1778228094492-66c122c8-9cb1-452d-b2ad-6bd10c801bfb-03_-_Buddha_Bar_EASTERN_WIZARD_-_Chant_of_the_Blue_Wolf.mp3",
+          "size": 16555692,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T08:14:54.501Z"
+        },
+        {
+          "id": "a78108e3-5cc7-42dc-a8e1-9a87a130d7a6",
+          "name": "04 - Berk Ocal - Artsunkneri Gisher.mp3",
+          "file": "1778228094501-e7e9b101-3dcf-4aa3-8bac-a30b2681096b-04_-_Berk_Ocal_-_Artsunkneri_Gisher.mp3",
+          "url": "/uploads/1778228094501-e7e9b101-3dcf-4aa3-8bac-a30b2681096b-04_-_Berk_Ocal_-_Artsunkneri_Gisher.mp3",
+          "size": 7043944,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T08:14:54.503Z"
+        },
+        {
+          "id": "c171cbf5-e94f-4f3c-9fac-5b829c4980d7",
+          "name": "16 - røamr - Crow.mp3",
+          "file": "1778228405550-a89a72e1-2f3b-4578-bb09-7739c482cc4a-16_-_r_amr_-_Crow.mp3",
+          "url": "/uploads/1778228405550-a89a72e1-2f3b-4578-bb09-7739c482cc4a-16_-_r_amr_-_Crow.mp3",
+          "size": 14787647,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T08:20:05.556Z"
+        }
+      ]
+    },
+    {
+      "id": "playlist_2",
+      "name": "Плейлист 2",
+      "tracks": [
+        {
+          "id": "94ad9ff4-7e0b-4299-9631-23949796d200",
+          "name": "09 - Buddha Bar, Majnoon - Mektep.mp3",
+          "file": "1778235563578-c0a2c399-92e1-49fd-bd54-873ed3f4aacc-09_-_Buddha_Bar_Majnoon_-_Mektep.mp3",
+          "url": "/uploads/1778235563578-c0a2c399-92e1-49fd-bd54-873ed3f4aacc-09_-_Buddha_Bar_Majnoon_-_Mektep.mp3",
+          "size": 13347809,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T10:19:23.583Z"
+        },
+        {
+          "id": "59b0c6eb-05b0-4b68-98c6-baefafaea18f",
+          "name": "10 - Isaya Neris - Grace Kelly.mp3",
+          "file": "1778235563583-2f002773-6c2f-4746-bb49-c3414a383cf7-10_-_Isaya_Neris_-_Grace_Kelly.mp3",
+          "url": "/uploads/1778235563583-2f002773-6c2f-4746-bb49-c3414a383cf7-10_-_Isaya_Neris_-_Grace_Kelly.mp3",
+          "size": 7907020,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T10:19:23.586Z"
+        },
+        {
+          "id": "442a22e8-d760-4a71-92cd-8b5ea08c862e",
+          "name": "11 - Buddha Bar, Tamer El Derini - Mawlay.mp3",
+          "file": "1778235563586-87ea1633-df90-452c-b8b0-bf46c17a325b-11_-_Buddha_Bar_Tamer_El_Derini_-_Mawlay.mp3",
+          "url": "/uploads/1778235563586-87ea1633-df90-452c-b8b0-bf46c17a325b-11_-_Buddha_Bar_Tamer_El_Derini_-_Mawlay.mp3",
+          "size": 14164936,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T10:19:23.592Z"
+        },
+        {
+          "id": "a4d6d7ca-9f8f-43a0-a299-c337602973ec",
+          "name": "12 - Pablo Denuit - Timon.mp3",
+          "file": "1778235563592-e9a6f920-3441-48a2-a623-2927d29680c7-12_-_Pablo_Denuit_-_Timon.mp3",
+          "url": "/uploads/1778235563592-e9a6f920-3441-48a2-a623-2927d29680c7-12_-_Pablo_Denuit_-_Timon.mp3",
+          "size": 9367777,
+          "type": "audio/mpeg",
+          "uploaded_at": "2026-05-08T10:19:23.598Z"
+        }
+      ]
+    },
+    {
+      "id": "playlist_3",
+      "name": "Плейлист 3",
+      "tracks": []
+    }
+  ],
+  "special_days": [],
+  "holidays": [],
+  "playback_rules": {
+    "start_on_break_start": true,
+    "stop_on_lesson_start": true,
+    "fade_in_seconds": 3,
+    "fade_out_seconds": 2,
+    "shuffle": true,
+    "repeat": true
+  },
+  "browser_playback": {
+    "enabled": true,
+    "requires_page_open": true,
+    "requires_user_click_to_start_audio": true
+  }
+}

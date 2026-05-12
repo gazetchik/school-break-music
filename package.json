@@ -1,0 +1,13 @@
+{
+  "name": "school-break-music",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web admin and backend for school break music playback.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node scripts/check-html-script.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

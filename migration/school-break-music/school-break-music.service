@@ -1,0 +1,22 @@
+[Unit]
+Description=School break music web server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=schoolmusic
+Group=schoolmusic
+WorkingDirectory=/opt/school-break-music
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment="ADMIN_LOGIN=zavuch"
+Environment="ADMIN_PASSWORD=#407812!"
+ExecStart=/usr/bin/node /opt/school-break-music/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
